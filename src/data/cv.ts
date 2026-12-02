@@ -26,6 +26,7 @@ export interface Publication {
   authors: string; // Anna's name wrapped in **bold** for emphasis
   venue: string;
   year: string;
+  doi?: string | null;
   ads?: string | null;
   status?: "submitted" | "accepted" | null;
 }
