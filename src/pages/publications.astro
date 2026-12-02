@@ -43,8 +43,9 @@ const featuredAbstract = (
 ): string | null =>
   abstractFor({ arxiv: arxivIdOf(p.arxiv), bibcode: bibcodeOf(p.ads), title: p.title });
 
-/* The journal link, derived the same way: the synced work with this bibcode. */
-const featuredJournal = (p: { ads?: string | null }): string | null => {
+/* A verified DOI works even when the synced record has no bibcode yet. */
+const featuredJournal = (p: { doi?: string | null; ads?: string | null }): string | null => {
+  if (p.doi) return `https://doi.org/${p.doi}`;
   const bib = bibcodeOf(p.ads);
   const w = bib ? allPublications.find((x) => x.bibcode === bib) : undefined;
   return w ? journalUrl(w) : null;

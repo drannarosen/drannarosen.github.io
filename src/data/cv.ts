@@ -26,6 +26,7 @@ export interface Publication {
   authors: string; // Anna's name wrapped in **bold** for emphasis
   venue: string;
   year: string;
+  doi?: string | null;
   ads?: string | null;
   status?: "submitted" | "accepted" | null;
 }
@@ -251,9 +252,9 @@ export const selectedPublications: Publication[] = [
   {
     title: "Confidently Wrong: Why Ignoring Binaries Biases IMF Inference at Large Sample Sizes",
     authors: "**Rosen, A. L.**",
-    venue: "The Astrophysical Journal",
+    venue: "ApJ, 1012, 85",
     year: "2026",
-    status: "accepted",
+    doi: "10.3847/1538-4357/aeb543",
     ads: "https://scixplorer.org/abs/2026arXiv260315779R/abstract",
   },
   {

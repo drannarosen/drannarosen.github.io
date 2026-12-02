@@ -110,9 +110,9 @@
 #let me(name) = text(weight: "bold", fill: accent, name)
 
 // SciX (formerly NASA ADS) link pill
-#let ads-link(url) = {
+#let ads-link(url, label: "SciX") = {
   h(4pt)
-  link(url, pill("SciX"))
+  link(url, pill(label))
 }
 
 // Small teal star for refereed-publication indicator
@@ -644,7 +644,7 @@
 #v(4pt)
 
 // Helper for a publication entry
-#let pub(n, title, authors, journal, url: none, status: none, first-author: false) = {
+#let pub(n, title, authors, journal, url: none, url-label: "SciX", status: none, first-author: false) = {
   let entry-content = {
     grid(
       columns: (26pt, 1fr),
@@ -670,7 +670,7 @@
             }
           }
           if url != none {
-            ads-link(url)
+            ads-link(url, label: url-label)
           }
         }
       },
@@ -693,10 +693,10 @@
 #pub(34,
   "Confidently Wrong: Why Ignoring Binaries Biases IMF Inference at Large Sample Sizes",
   [#me("Rosen, A.L.")],
-  [_The Astrophysical Journal_],
-  status: "accepted",
+  [2026, _The Astrophysical Journal_, 1012, 85],
   first-author: true,
-  url: "https://scixplorer.org/abs/2026arXiv260315779R/abstract",
+  url: "https://doi.org/10.3847/1538-4357/aeb543",
+  url-label: "Journal",
 )
 
 #pub(33,
