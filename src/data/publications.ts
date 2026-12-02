@@ -31,6 +31,7 @@ export interface Publication {
    * a second submitted paper does not inherit the first one's progress.
    */
   reviewNote?: string | null;
+  doi?: string | null;
   arxiv?: string | null;
   ads?: string | null;
   /** Plain-language summary (what we did / found / why it matters). */
@@ -43,9 +44,9 @@ export const featuredPublications: Publication[] = [
     title:
       "Confidently Wrong: Why Ignoring Binaries Biases IMF Inference at Large Sample Sizes",
     authors: "**Rosen, A. L.**",
-    venue: "The Astrophysical Journal",
+    venue: "ApJ, 1012, 85",
     year: "2026",
-    status: "accepted",
+    doi: "10.3847/1538-4357/aeb543",
     arxiv: "https://arxiv.org/abs/2603.15779",
     ads: "https://scixplorer.org/abs/2026arXiv260315779R/abstract",
     summary:
